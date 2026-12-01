@@ -1,0 +1,20 @@
+{
+  "name": "Look At This Media · Command Center",
+  "short_name": "LATM Team",
+  "description": "My Day, shoot days, the Studio Board, CRM and team chat.",
+  "start_url": "team.html#myday",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8E6DC",
+  "theme_color": "#0D1F1A",
+  "icons": [
+    { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My Day", "url": "team.html#myday" },
+    { "name": "Shoot days", "url": "team.html#shoots" },
+    { "name": "Calendar", "url": "team.html#calendar" }
+  ]
+}

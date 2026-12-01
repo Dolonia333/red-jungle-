@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your proposal · Look At This Media</title>
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="portal.css?v=2026.11.10-2aa8dad">
+<style>
+.prop { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+.prop .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+.prop .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.prop .brand img { width: 32px; height: 32px; }
+.prop h1 { font-size: clamp(32px, 6vw, 48px); margin: 10px 0 8px; }
+.prop .meta { color: var(--fg2); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.prop section { background: var(--white); border-radius: 20px; padding: 22px; margin-top: 16px; }
+.prop table { width: 100%; min-width: 0; border-collapse: collapse; }
+.prop td { padding: 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.prop tr:first-child td { border-top: 0; }
+.prop td.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-size: 14px; padding-left: 16px; }
+.prop tfoot td { border-top: 2px solid var(--graphite); font-weight: 600; }
+.prop tfoot tr.dep td { border-top: 0; font-weight: 500; color: var(--fg2); padding-top: 4px; }
+.prop .terms { white-space: pre-wrap; color: var(--fg2); font-size: 14px; line-height: 1.6; }
+.prop .sigpad { position: relative; border: 1px dashed var(--silver); border-radius: 12px; background: var(--mist); touch-action: none; }
+.prop .sigpad canvas { display: block; width: 100%; height: 150px; cursor: crosshair; }
+.prop .sigpad span { position: absolute; left: 14px; bottom: 10px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.prop .done { text-align: center; padding: 30px 22px; }
+.prop .done h2 { font-size: 28px; margin-bottom: 8px; }
+.prop .paybox { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.prop label.tick { font-size: 15px; }
+@media print { .prop .noprint, #demo-slot { display: none !important; } .prop section { border: 1px solid #ccc; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div id="demo-slot"></div>
+<main class="prop" id="view" tabindex="-1"><p class="muted">Loading your proposal…</p></main>
+<script src="config.js?v=2026.11.10-2aa8dad"></script>
+<script src="portal.js?v=2026.11.10-2aa8dad"></script>
+<script src="proposal.js?v=2026.11.10-2aa8dad"></script>
+</body>
+</html>

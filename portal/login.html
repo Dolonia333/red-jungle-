@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in · Look At This Media</title>
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="portal.css?v=2026.11.10-2aa8dad">
+</head>
+<body>
+<div id="demo-slot"></div>
+<main class="login">
+  <section class="art">
+    <img class="photo" src="../event.jpg" alt="">
+    <a class="brand" href="../" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><img src="latm-badge.png" alt="" style="width:36px;height:36px"><span class="wordmark" style="font-size:14px">Look At This Media</span></a>
+    <p class="tag">Everything in one place. <em>Worth looking at.</em></p>
+  </section>
+  <section class="pane">
+    <div class="box">
+      <div class="who" role="group" aria-label="I am signing in as">
+        <button type="button" aria-pressed="false" data-who="client">Client</button>
+        <button type="button" aria-pressed="true" data-who="team">Team</button>
+      </div>
+      <div>
+        <h1 id="title">Sign in to the command center</h1>
+        <p class="muted" id="lead" style="margin-top:8px">Enter your work email and we will send you a sign-in link. No password needed.</p>
+      </div>
+
+      <p class="err" id="notice" role="alert" hidden></p>
+
+      <form id="form" novalidate>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com"></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn" type="submit" id="send">Email me a sign-in link</button>
+        </div>
+      </form>
+
+      <div class="sent" id="sent" hidden aria-live="polite">
+        <b style="font-size:18px">Check your inbox.</b>
+        <p class="muted">We sent a sign-in link to <b id="sent-to" style="color:var(--graphite)"></b>. It works once and expires in an hour. You can close this tab.</p>
+        <button class="linkbtn" type="button" id="again" style="align-self:flex-start">Use a different email</button>
+      </div>
+
+      <div id="demo-choices" hidden style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:18px">
+        <span class="eyebrow">Preview without signing in</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button class="btn ghost" type="button" data-preview="team">
+    <div id="create-wrap" hidden style="margin-top:18px;text-align:left">
+      <h2 style="font-size:18px;margin:0 0 8px">Create a client account</h2>
+      <p class="muted" style="margin:0 0 12px">We will email you a sign-in link. No password needed.</p>
+      <form id="create-form">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Company (optional)<input name="company"></label>
+        <label>What do you need?<textarea name="message" rows="3" placeholder="Optional brief"></textarea></label>
+        <button class="btn" type="submit">Create account & email link</button>
+      </form>
+      <p class="err" id="create-err" hidden></p>
+    </div>
+    <p style="margin-top:16px"><button type="button" class="btn ghost" data-create-account>New client? Create an account</button></p>
+    <!-- Open the team command center</button>
+          <button class="btn ghost" type="button" data-preview="client">Open a client portal</button>
+        </div>
+      </div>
+
+      <p class="muted" style="font-size:13px">Access is by invitation only. New client? <a href="../contact.html">Start a project</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="config.js?v=2026.11.10-2aa8dad"></script>
+<script src="portal.js?v=2026.11.10-2aa8dad"></script>
+<script>
+Portal.ready(async function () {
+  var P = Portal, DB = P.DB;
+  var COPY = {
+    team: ['Sign in to the command center', 'Enter your work email and we will send you a sign-in link. No password needed.'],
+    client: ['Sign in to your project portal', 'Enter the email we have on file for you and we will send you a sign-in link. No password needed.']
+  };
+  function setWho(w) {
+    P.$$('[data-who]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-who') === w ? 'true' : 'false'); });
+    P.$('#title').textContent = COPY[w][0]; P.$('#lead').textContent = COPY[w][1];
+    try { localStorage.setItem('latm-who', w); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('latm-who'); } catch (e) {}
+  setWho(new URLSearchParams(location.search).get('as') || saved || 'client');
+  P.$$('[data-who]').forEach(function (b) { b.addEventListener('click', function () { setWho(b.getAttribute('data-who')); }); });
+
+  function notice(msg) { var n = P.$('#notice'); n.textContent = msg; n.hidden = !msg; }
+  if (new URLSearchParams(location.search).get('noaccess')) notice('You are signed in, but your account has not been given access yet. Ask Look At This Media to finish your invite.');
+
+  if (!P.live) {
+    P.$('#demo-choices').hidden = false;
+    P.$('#demo-slot').innerHTML = '<aside class="demo" aria-label="Preview notice"><span><b>Preview mode.</b> The sign-in service is not connected yet, so sign-in links are not sent. Use the buttons below to look around with sample data.</span></aside>';
+    P.$$('[data-preview]').forEach(function (b) { b.addEventListener('click', function () { DB.signInDemo(b.getAttribute('data-preview')); location.href = b.getAttribute('data-preview') === 'client' ? 'client.html' : 'team.html'; }); });
+  }
+
+  // Preview links from the website (?open=team|studio|crm|ai|client) go straight in with sample data.
+  var openTo = new URLSearchParams(location.search).get('open');
+  var DEST = { team: 'team.html', studio: 'team.html#studio', crm: 'crm/index.html', ai: 'team.html#ai', client: 'client.html' };
+  if (!P.live && openTo && DEST[openTo]) { DB.signInDemo(openTo === 'client' ? 'client' : 'team'); location.replace(DEST[openTo]); return; }
+
+  // Already signed in (or just back from the emailed link): go straight to the right place.
+  var me = await DB.me();
+  if (me && me.role) { location.replace(me.role === 'client' ? 'client.html' : 'team.html'); return; }
+
+  P.$('#form').addEventListener('submit', async function (e) {
+    e.preventDefault(); notice('');
+    var email = P.$('#email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { notice('Enter an email address like name@company.com.'); P.$('#email').focus(); return; }
+    if (!P.live) { notice('Sign-in links are not sent in preview mode. Use the preview buttons below.'); return; }
+    var btn = P.$('#send'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await DB.sendLink(email);
+      P.$('#sent-to').textContent = email; P.$('#form').hidden = true; P.$('#sent').hidden = false;
+    } catch (err) { notice(P.friendly(err)); }
+    btn.disabled = false; btn.textContent = 'Email me a sign-in link';
+  });
+  P.$('#again').addEventListener('click', function () { P.$('#sent').hidden = true; P.$('#form').hidden = false; P.$('#email').focus(); });
+});
+</script>
+
+<script>
+Portal.ready(async function () {
+  var btn = document.querySelector('[data-create-account]');
+  var wrap = document.getElementById('create-wrap');
+  if (btn && wrap) btn.addEventListener('click', function () { wrap.hidden = !wrap.hidden; });
+  var form = document.getElementById('create-form');
+  if (!form) return;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = document.getElementById('create-err');
+    err.hidden = true;
+    var fd = new FormData(form);
+    var payload = { name: fd.get('name'), email: fd.get('email'), company: fd.get('company'), message: fd.get('message') };
+    try {
+      if (!Portal.live) throw new Error('Backend is still in preview mode. Ask the studio to finish setup.');
+      await Portal.DB.registerClient(payload);
+      alert('Check your email for a sign-in link.');
+      form.reset();
+    } catch (ex) {
+      err.textContent = Portal.friendly ? Portal.friendly(ex) : String(ex.message || ex);
+      err.hidden = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

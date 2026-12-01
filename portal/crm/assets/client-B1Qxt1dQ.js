@@ -1,0 +1,1 @@
+import{r as e}from"./index-DqJt1JTg.js";import{t}from"./react-dom-lpCAcvU3.js";var n=e((e=>{var n=t();e.createRoot=n.createRoot,e.hydrateRoot=n.hydrateRoot}));export default n();

@@ -1,0 +1,79 @@
+/* Look At This Media · Studio Board theme.
+   The board's own evergreen palette: forest ink, deep forest, evergreen, sage and bone.
+   Everything is scoped to .theme-evergreen (set on <body> while the Studio Board is open), so the
+   board keeps its look inside the command center and can move into its own app later unchanged. */
+.theme-evergreen {
+  --sb-forest: #0D1F1A;   /* forest ink: masthead and text */
+  --sb-forest-2: #163A2F; /* deep forest: hover, pressed, dark fields */
+  --sb-accent: #2A6A55;   /* evergreen: buttons, today, done */
+  --sb-sage: #8FAE9F;     /* sage: quiet text and lines on dark */
+  --sb-bone: #E8E6DC;     /* bone: the canvas */
+  --sb-cream: #F4F2EA;    /* text on dark */
+  --sb-surface: #FDFCF7;  /* cards */
+
+  /* the portal's tokens, re-pointed at the evergreen palette */
+  --mist: #E8E6DC; --white: #FDFCF7; --graphite: #0D1F1A; --onyx: #0D1F1A; --fg2: #33463E; --muted: #53645B;
+  --line: #CFCDC0; --raised: #DEDCD0; --etoupe: #8FAE9F; --silver: #8C9A91;
+  --ok-bg: #D9E7DF; --ok-fg: #1F5A47; --hold-bg: #E9E3D0; --hold-fg: #554A2B;
+  background: var(--sb-bone);
+}
+.theme-evergreen :focus-visible { outline-color: var(--sb-accent); }
+
+/* primary buttons are evergreen, as in the original board */
+.theme-evergreen .btn:not(.ghost):not(.quiet) { background: var(--sb-accent); color: var(--sb-cream); }
+.theme-evergreen .btn:not(.ghost):not(.quiet):hover { background: var(--sb-forest-2); }
+.theme-evergreen .navlink[aria-current="page"] { background: var(--sb-forest); color: var(--sb-cream); }
+
+/* masthead: forest ink with a bone segmented control, like the original app bar */
+.theme-evergreen .sbbar { background: var(--sb-forest); color: var(--sb-cream); border-radius: 20px; padding: 22px 22px 14px; margin-bottom: 14px; }
+.theme-evergreen .sbbar .pagehead { margin-bottom: 14px; }
+.theme-evergreen .sbbar .pagehead h1 { color: var(--sb-cream); }
+.theme-evergreen .sbbar .pagehead p { color: var(--sb-sage); }
+.theme-evergreen .sbbar .sbtabs { background: rgba(232, 230, 220, .10); }
+.theme-evergreen .sbbar .sbtabs a { color: var(--sb-sage); }
+.theme-evergreen .sbbar .sbtabs a:hover { color: var(--sb-cream); }
+.theme-evergreen .sbbar .sbtabs a[aria-current="page"] { background: var(--sb-bone); color: var(--sb-forest); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.theme-evergreen .sbbar .sbtabs a:last-child { color: var(--sb-sage); }
+.theme-evergreen .sbbar .sbtabs .count { background: var(--sb-accent); color: var(--sb-cream); }
+.theme-evergreen .sbbar .mini-sel, .theme-evergreen .sbbar .sbsearch { background-color: var(--sb-forest-2); color: var(--sb-cream); border-color: rgba(143, 174, 159, .38); }
+.theme-evergreen .sbbar .sbsearch::placeholder { color: var(--sb-sage); }
+.theme-evergreen .sbbar .mini-sel option { background: #FFFFFF; color: var(--sb-forest); }
+.theme-evergreen .sbbar .btn.quiet { color: var(--sb-sage); }
+.theme-evergreen .sbbar .btn.quiet:hover { color: var(--sb-cream); background: rgba(232, 230, 220, .10); }
+.theme-evergreen .sbbar .vchip { background: var(--sb-forest-2); box-shadow: inset 0 0 0 1px rgba(143, 174, 159, .38); }
+.theme-evergreen .sbbar .vchip button { color: var(--sb-cream); }
+.theme-evergreen .sbbar .vchip .x { color: var(--sb-sage); }
+.theme-evergreen .sbbar .sbviews { margin-bottom: 0; }
+.theme-evergreen .sbbar :focus-visible { outline-color: var(--sb-cream); }
+
+/* stats strip and quick add sit on the bone canvas */
+.theme-evergreen .sbstats button { background: var(--sb-surface); box-shadow: 0 1px 3px rgba(13, 31, 26, .06), 0 1px 2px rgba(13, 31, 26, .04); }
+.theme-evergreen .sbstats button[aria-pressed="true"] { background: var(--sb-forest); }
+.theme-evergreen .sbquick input { background: var(--sb-surface); }
+
+/* calendar: evergreen "today", deep forest meetings */
+.theme-evergreen .cal, .theme-evergreen .daypanel { box-shadow: 0 1px 3px rgba(13, 31, 26, .06), 0 1px 2px rgba(13, 31, 26, .04); }
+.theme-evergreen .cday.dim { background: #F4F2E9; }
+.theme-evergreen .cday.today .dnum, .theme-evergreen .wkd.today b { background: var(--sb-accent); color: var(--sb-cream); }
+.theme-evergreen .cday.sel { box-shadow: inset 0 0 0 2px var(--sb-accent); }
+.theme-evergreen .pill.meet, .theme-evergreen .wk-ev { background: var(--sb-forest-2); color: var(--sb-cream); }
+.theme-evergreen .wk-all { background: #F4F2E9; }
+.theme-evergreen .wk-col.today { background-color: rgba(42, 106, 85, .05); }
+.theme-evergreen .nowline, .theme-evergreen .nowline::before { background: var(--sb-accent); }
+
+/* cards, board and table */
+.theme-evergreen .card, .theme-evergreen .tablewrap, .theme-evergreen .tile { box-shadow: 0 1px 3px rgba(13, 31, 26, .06), 0 1px 2px rgba(13, 31, 26, .04); }
+.theme-evergreen .bandrow th { background: var(--sb-surface); }
+.theme-evergreen .sbtable tr.cursor td { background: rgba(42, 106, 85, .08); }
+.theme-evergreen .sbtable tr.cursor td:first-child { box-shadow: inset 3px 0 0 var(--sb-accent); }
+.theme-evergreen .schip.s-doing { background: rgba(42, 106, 85, .12); color: var(--sb-forest-2); }
+.theme-evergreen .bulkbar { background: var(--sb-forest); }
+.theme-evergreen .bulkbar .btn:not(.quiet) { background: var(--sb-bone); color: var(--sb-forest); }
+.theme-evergreen .col.over { box-shadow: inset 0 0 0 2px var(--sb-accent); }
+.theme-evergreen .bar i { background: var(--sb-sage); }
+.theme-evergreen .bar i.o { background: var(--sb-forest); }
+.theme-evergreen .wl.small .bar i, .theme-evergreen .tprog i { background: var(--sb-accent); }
+.theme-evergreen .stseg label input:checked + span { background: var(--sb-forest-2); }
+.theme-evergreen .stseg label.s-done input:checked + span { background: var(--sb-accent); }
+.theme-evergreen pre.standup { background: #F4F2E9; }
+.theme-evergreen .feed li.new { background: rgba(42, 106, 85, .07); }
