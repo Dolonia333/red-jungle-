@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+backend/.env
+**/secrets/
+portal/config.local.js
+*.pem
+*.key

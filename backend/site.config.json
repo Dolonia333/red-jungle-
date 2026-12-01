@@ -1,0 +1,18 @@
+{
+  "portal": {
+    "supabaseUrl": "",
+    "supabaseAnonKey": "",
+    "supabaseSchema": "latm",
+    "useSameOriginProxy": true,
+    "crm": {
+      "edition": "studio",
+      "autoSendLeads": true
+    }
+  },
+  "form": {
+    "provider": "json",
+    "endpoint": "/api/inquiry",
+    "subject": "New inquiry from the website",
+    "launch": true
+  }
+}
